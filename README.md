@@ -1,30 +1,29 @@
-# Data Portfolio
+# Data portfolio
 
-This is a small collection of projects I use to show how I work with data: finding patterns, testing ideas, and turning messy inputs into something useful. The mix here covers product analytics, experimentation, causal inference, recommendation systems, and NLP.
+I’d start with the [Olist order funnel](./Project1%20%28E-commerce%20Funnel%2C%20Cohorts%20%26%20KPI%20Dashboard%29/insights_report.md). Of 99,441 orders placed, 96,478 reached delivery. That’s about 97%. In the [customer analysis](./Project2%20%28Customer%20Segmentation%29/segmentation_report.md), roughly 97% of customers bought only once during the observation period.
 
-## Projects
+The same percentage tells two different stories. Most orders made it to the customer. Far fewer customers came back. That’s why I look at fulfillment by order and retention by customer.
 
-| Project | What it looks at | Main skills | Dataset | Link | Result |
-|---|---|---|---|---|---|
-| E-commerce Funnel, Cohorts & KPI Dashboard | Funnel drop-offs and retention patterns | SQL, cohort analysis, KPI design, pandas | Olist Brazilian E-Commerce | [Project folder](./Project1%20(E-commerce%20Funnel,%20Cohorts%20&%20KPI%20Dashboard)/) | Highlighted conversion bottlenecks and retention drivers |
-| Customer Segmentation (RFM + Clustering) | Grouping customers for lifecycle campaigns | RFM, K-Means, feature engineering, visualization | Olist Brazilian E-Commerce | [Project folder](./Project2%20(Customer%20Segmentation)/) | Created behavior-based customer segments |
-| MovieLens Recommender | Recommending relevant items | collaborative filtering, ranking, matrix factorization | MovieLens | [Project folder](./Project3%20(MovieLens%20Recommender)/) | Built a recommendation baseline |
-| Olist Recommender (Bonus) | Product recommendations from purchase behavior | recommendation systems, sparse modeling | Olist Brazilian E-Commerce | [Project folder](./Project3%20(Olist%20Recommender%20-%20Bonus)/) | Added a second recommender for comparison |
-| Sentiment Analysis on Reviews | Pain points in customer feedback | NLP, text preprocessing, topic modeling | Olist customer reviews | [Project folder](./Project4%20(Sentiment%20Analysis)/) | Surfaced common complaints in delivery, quality, and service |
-| Experiment Lab (Flagship) | A/B test design and analysis | power/MDE, CUPED, SRM checks, sequential-safe inference | Synthetic + public A/B-ready sources | [yyzquwu/experiment-lab](https://github.com/yyzquwu/experiment-lab) | Reproducible experiment reports with decision-ready outputs |
-| Causal Inference: Job Training | Policy impact beyond randomized tests | propensity scores, matching, IPW, doubly robust methods | LaLonde job training data | [yyzquwu/causal-inference-jobs-training](https://github.com/yyzquwu/causal-inference-jobs-training) | Compared estimators and documented the assumptions behind them |
-| Uplift Modeling: Criteo-style Targeting | Who to treat for incremental impact | T-learner, S-learner, transformed outcome, AUUC/Qini | Criteo-style uplift data workflow | [yyzquwu/uplift-modeling-criteo](https://github.com/yyzquwu/uplift-modeling-criteo) | Turned uplift scores into a top-k targeting policy |
+## E-commerce and recommendations
 
-## Quick Start
+| Question | Where I worked through it |
+| --- | --- |
+| Where do orders drop out, and when do customers return? | [Order funnel and cohort analysis](./Project1%20%28E-commerce%20Funnel%2C%20Cohorts%20%26%20KPI%20Dashboard%29/) · [SQL queries](./Project1%20%28E-commerce%20Funnel%2C%20Cohorts%20%26%20KPI%20Dashboard%29/queries/) |
+| How do customer groups change when I switch from scoring rules to clustering? | [Recency, frequency and monetary value vs. K-means](./Project2%20%28Customer%20Segmentation%29/) |
+| How should a movie with a few high ratings rank against one with thousands of reviews? | [MovieLens weighted-rating baseline](./Project3%20%28MovieLens%20Recommender%29/movielens_analysis.ipynb) |
+| Can purchase history identify similar products? | [Olist popularity baseline and sparse matrix factorization](./Project3%20%28Olist%20Recommender%20-%20Bonus%29/recommendation_engine.ipynb) |
+| What do customers mention in low-rated reviews? | [Portuguese review text and topic modeling](./Project4%20%28Sentiment%20Analysis%29/sentiment_analysis.ipynb) |
 
-If you want the shortest path through the repo:
+## Experiments and causal inference
 
-1. Start with the public repos for experimentation, causal inference, and uplift modeling.
-2. Open the Olist projects here for SQL, product analytics, and NLP work.
-3. Read the markdown report first, then dig into notebooks and scripts if you want the implementation details.
+I keep these three projects in separate repositories so each has its own data setup, analysis and reports.
 
-## Notes
+- [Experiment Lab](https://github.com/yyzquwu/experiment-lab) asks whether I’d trust an A/B test result. I check assignment balance, estimate detectable effects and compare rules for stopping early.
+- [Job training and earnings](https://github.com/yyzquwu/causal-inference-jobs-training) uses the LaLonde data to compare matching, weighting and doubly robust estimates. I check how much the treated and comparison groups overlap.
+- [Uplift modeling](https://github.com/yyzquwu/uplift-modeling-criteo) looks at who benefits from an intervention. I compare targeting policies at different budgets and check how stable the rankings are across splits.
 
-- Real API tokens are not stored in this repository.
-- Use `.env.example` as a template for local secrets.
+## Running the notebooks
 
+For the Olist projects, download the [Brazilian e-commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), set `DATA_PATH` in the [SQLite loader](./Project1%20%28E-commerce%20Funnel%2C%20Cohorts%20%26%20KPI%20Dashboard%29/load_to_sqlite.py) to the folder containing the CSV files, and run `python load_to_sqlite.py` from that project’s folder. Point the notebooks at the resulting `olist.db`. Some paths still use an earlier folder name.
+
+For [MovieLens](https://grouplens.org/datasets/movielens/), put `movies.csv` and `ratings.csv` in a `data/` folder beside the notebook. Keep any local credentials out of Git.
